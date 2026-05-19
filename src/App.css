@@ -11,6 +11,54 @@
   margin: 0 0 1rem;
 }
 
+.nepv-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-bottom: 1.25rem;
+  padding: 0.75rem 0;
+  border-block: 1px solid var(--border);
+}
+
+.nepv-field {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr 5.25rem;
+  align-items: center;
+  gap: 0.5rem 0.65rem;
+}
+
+.nepv-field label {
+  color: var(--text-h);
+  font-size: 0.9rem;
+}
+
+.nepv-field input[type='range'] {
+  width: 100%;
+  min-width: 0;
+}
+
+.nepv-field input[type='number'] {
+  width: 100%;
+  box-sizing: border-box;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 0.85rem;
+  padding: 0.25rem 0.35rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--text-h);
+}
+
+@media (max-width: 520px) {
+  .nepv-field {
+    grid-template-columns: 1fr;
+  }
+
+  .nepv-field label {
+    grid-column: 1 / -1;
+  }
+}
+
 .nepv-params,
 .nepv-formula {
   margin: 0 0 0.75rem;
