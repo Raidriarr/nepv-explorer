@@ -1,0 +1,49 @@
+.nepv-app {
+  box-sizing: border-box;
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 2.5rem;
+  text-align: left;
+}
+
+.nepv-app h1 {
+  font-size: 1.35rem;
+  margin: 0 0 1rem;
+}
+
+.nepv-params,
+.nepv-formula {
+  margin: 0 0 0.75rem;
+  font-size: 0.95rem;
+}
+
+.nepv-formula {
+  margin-bottom: 1.25rem;
+}
+
+.nepv-steps {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.nepv-steps li {
+  margin: 0.4rem 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 0.75rem;
+}
+
+.nepv-step-label {
+  min-width: 4.5rem;
+  color: var(--text);
+}
+
+.nepv-vec {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 0.9rem;
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  background: var(--code-bg);
+  color: var(--text-h);
+}
