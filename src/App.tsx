@@ -5,6 +5,7 @@ import {
   runNepvIterations,
   stepMetricsForHistory,
 } from './lib/nepv'
+import { UnitCircleView } from './components/UnitCircleView'
 import './App.css'
 
 /** Matches the earlier default [0.6, 0.8] (already unit). */
@@ -157,6 +158,7 @@ export default function App() {
         {iterationsInt === 1 ? '' : 's'} ({history.length} vectors including
         initial).
       </p>
+      <UnitCircleView history={history} />
       <p className="nepv-metrics-legend">
         Columns: ‖v‖; λ = vᵀHv with H = H(v_prev) (for step 0, v_prev = v₀);
         residual ‖Hv − λv‖; change ‖v − v_prev‖ (0 at step 0).
@@ -176,16 +178,28 @@ export default function App() {
             <li key={i}>
               <span className="nepv-step-label">step {i}</span>
               <code className="nepv-vec">{formatVec2(v)}</code>
-              <span className="nepv-metric" title="‖v‖">
+              <span
+                className="nepv-metric nepv-m-norm"
+                title="‖v‖"
+              >
                 {formatScalar(m.norm)}
               </span>
-              <span className="nepv-metric" title="Rayleigh / eigenvalue">
+              <span
+                className="nepv-metric nepv-m-lam"
+                title="Rayleigh / eigenvalue"
+              >
                 {formatScalar(m.eigenvalue)}
               </span>
-              <span className="nepv-metric" title="‖Hv − λv‖">
+              <span
+                className="nepv-metric nepv-m-res"
+                title="‖Hv − λv‖"
+              >
                 {formatScalar(m.residual)}
               </span>
-              <span className="nepv-metric" title="‖v − v_prev‖">
+              <span
+                className="nepv-metric nepv-m-chg"
+                title="‖v − v_prev‖"
+              >
                 {formatScalar(m.change)}
               </span>
             </li>

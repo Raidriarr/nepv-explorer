@@ -115,18 +115,11 @@
   margin: 0;
   padding-left: 0;
   list-style: none;
-  counter-reset: nepvi;
 }
 
 .nepv-steps li {
   margin: 0.35rem 0;
   padding-left: 0;
-  counter-increment: nepvi;
-}
-
-.nepv-steps li::marker,
-.nepv-steps li::before {
-  content: none;
 }
 
 .nepv-step-label {
@@ -159,7 +152,10 @@
     color: var(--text-h);
   }
 
-  .nepv-metric::before {
+  .nepv-m-norm::before,
+  .nepv-m-lam::before,
+  .nepv-m-res::before,
+  .nepv-m-chg::before {
     display: inline-block;
     min-width: 5.5rem;
     margin-right: 0.35rem;
@@ -170,16 +166,16 @@
     text-align: left;
   }
 
-  .nepv-metric:nth-of-type(1)::before {
+  .nepv-m-norm::before {
     content: '‖v‖';
   }
-  .nepv-metric:nth-of-type(2)::before {
+  .nepv-m-lam::before {
     content: 'λ';
   }
-  .nepv-metric:nth-of-type(3)::before {
+  .nepv-m-res::before {
     content: 'residual';
   }
-  .nepv-metric:nth-of-type(4)::before {
+  .nepv-m-chg::before {
     content: 'change';
   }
 }
