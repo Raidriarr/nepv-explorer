@@ -18,6 +18,27 @@
   height: auto;
 }
 
+.unit-circle-view--hero .unit-circle-svg {
+  max-width: min(100%, 460px);
+}
+
+.unit-circle-view--interactive .unit-circle-svg {
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.unit-circle-start-halo {
+  fill: var(--accent-bg);
+  stroke: var(--accent-border);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+}
+
+.unit-circle-view--interactive .unit-circle-point--start {
+  stroke: var(--bg);
+  stroke-width: 2;
+}
+
 .unit-circle-axis {
   stroke: var(--border);
   stroke-width: 1;

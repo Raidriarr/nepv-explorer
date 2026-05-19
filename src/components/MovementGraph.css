@@ -1,0 +1,54 @@
+.movement-graph {
+  margin: 0;
+  width: 100%;
+  max-width: 320px;
+}
+
+.movement-graph-caption {
+  margin: 0 0 0.45rem;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: var(--text);
+}
+
+.movement-graph-svg {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  margin: 0 auto;
+}
+
+.movement-graph-axis {
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.movement-graph-label {
+  font-size: 9px;
+  fill: var(--text);
+  font-family: var(--sans, system-ui, sans-serif);
+}
+
+.movement-graph-label--y {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+.movement-graph-line {
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.movement-graph-dot {
+  fill: var(--accent);
+  stroke: var(--bg);
+  stroke-width: 1;
+}
+
+.movement-graph-empty {
+  font-size: 10px;
+  fill: var(--text);
+}

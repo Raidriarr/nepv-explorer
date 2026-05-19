@@ -4,6 +4,8 @@ export type Vec2 = readonly [number, number]
 /** Symmetric 2×2 matrix H = [[h00, h01], [h01, h11]]. */
 export type Mat2 = readonly [readonly [number, number], readonly [number, number]]
 
+export type NepvModelKind = 'simple' | 'twisted'
+
 export function normalize(v: Vec2): Vec2 {
   const n = Math.hypot(v[0], v[1])
   if (n < Number.EPSILON) {
@@ -13,7 +15,9 @@ export function normalize(v: Vec2): Vec2 {
 }
 
 /**
+ * Simple feedback model:
  * H(v) = [[1 + αx², βxy], [βxy, 2 + αy²]] with v = [x, y].
+ * (Unchanged from the original toy NEPv definition.)
  */
 export function buildH(v: Vec2, alpha: number, beta: number): Mat2 {
   const [x, y] = v
@@ -24,6 +28,72 @@ export function buildH(v: Vec2, alpha: number, beta: number): Mat2 {
     [h00, h01],
     [h01, h11],
   ] as const
+}
+
+function matmul2(A: Mat2, B: Mat2): Mat2 {
+  const a00 = A[0][0]
+  const a01 = A[0][1]
+  const a10 = A[1][0]
+  const a11 = A[1][1]
+  const b00 = B[0][0]
+  const b01 = B[0][1]
+  const b10 = B[1][0]
+  const b11 = B[1][1]
+  return [
+    [a00 * b00 + a01 * b10, a00 * b01 + a01 * b11],
+    [a10 * b00 + a11 * b10, a10 * b01 + a11 * b11],
+  ] as const
+}
+
+function transpose2(M: Mat2): Mat2 {
+  return [
+    [M[0][0], M[1][0]],
+    [M[0][1], M[1][1]],
+  ] as const
+}
+
+function rotation2(phi: number): Mat2 {
+  const c = Math.cos(phi)
+  const s = Math.sin(phi)
+  return [
+    [c, -s],
+    [s, c],
+  ] as const
+}
+
+/**
+ * Twisted operator model:
+ * θ = atan2(y, x), φ = twist·θ, D(v) = diag(1 + αx², 2 + βy²),
+ * H(v) = R(φ) D(v) R(φ)ᵀ with R the 2D rotation by φ.
+ */
+export function buildHTwisted(
+  v: Vec2,
+  alpha: number,
+  beta: number,
+  twist: number,
+): Mat2 {
+  const [x, y] = v
+  const theta = Math.atan2(y, x)
+  const phi = twist * theta
+  const D: Mat2 = [
+    [1 + alpha * x * x, 0],
+    [0, 2 + beta * y * y],
+  ] as const
+  const R = rotation2(phi)
+  const Rt = transpose2(R)
+  return matmul2(matmul2(R, D), Rt)
+}
+
+export function buildHForModel(
+  model: NepvModelKind,
+  v: Vec2,
+  alpha: number,
+  beta: number,
+  twist: number,
+): Mat2 {
+  return model === 'simple'
+    ? buildH(v, alpha, beta)
+    : buildHTwisted(v, alpha, beta, twist)
 }
 
 /** ‖v‖₂ */
@@ -69,21 +139,28 @@ export type StepMetrics = Readonly<{
   change: number
 }>
 
+export type StepMetricsSpec = Readonly<{
+  model: NepvModelKind
+  alpha: number
+  beta: number
+  twist: number
+}>
+
 export function stepMetricsForHistory(
-  alpha: number,
-  beta: number,
   history: readonly Vec2[],
+  spec: StepMetricsSpec,
 ): StepMetrics[] {
+  const { model, alpha, beta, twist } = spec
   return history.map((v, k) => {
     const norm = vecNorm2(v)
     if (k === 0) {
-      const H = buildH(v, alpha, beta)
+      const H = buildHForModel(model, v, alpha, beta, twist)
       const eigenvalue = rayleighQuotient(H, v)
       const residual = residualNorm(H, v, eigenvalue)
       return { norm, eigenvalue, residual, change: 0 }
     }
     const vPrev = history[k - 1]
-    const H = buildH(vPrev, alpha, beta)
+    const H = buildHForModel(model, vPrev, alpha, beta, twist)
     const eigenvalue = rayleighQuotient(H, v)
     const residual = residualNorm(H, v, eigenvalue)
     const change = Math.hypot(v[0] - vPrev[0], v[1] - vPrev[1])
@@ -142,11 +219,15 @@ export function dominantEigenvector(H: Mat2): Vec2 {
 }
 
 export type NepvRunParams = Readonly<{
+  /** @default 'simple' */
+  model?: NepvModelKind
   alpha: number
   beta: number
+  /** Used only when model is 'twisted'. */
+  twist?: number
   /** Initial direction; normalized before the first step. */
   v0: Vec2
-  /** Number of fixed-point maps v ← top eigenvector of H(v); default 10. */
+  /** Number of fixed-point maps v ← top eigenvector of H(v); default 12. */
   iterations?: number
 }>
 
@@ -155,12 +236,19 @@ export type NepvRunParams = Readonly<{
  * Returns [v₀, v₁, …, vₙ] with n = `iterations` (length n + 1).
  */
 export function runNepvIterations(params: NepvRunParams): Vec2[] {
-  const { alpha, beta, v0, iterations = 10 } = params
+  const {
+    model = 'simple',
+    alpha,
+    beta,
+    twist = 0,
+    v0,
+    iterations = 12,
+  } = params
   let v = normalize(v0)
   const history: Vec2[] = [v]
 
   for (let i = 0; i < iterations; i++) {
-    const H = buildH(v, alpha, beta)
+    const H = buildHForModel(model, v, alpha, beta, twist)
     v = dominantEigenvector(H)
     history.push(v)
   }
