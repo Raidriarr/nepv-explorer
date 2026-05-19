@@ -31,7 +31,7 @@
 }
 
 .nepv-card--analogy {
-  margin-bottom: 1.15rem;
+  margin-bottom: 0.9rem;
   padding: 0.9rem 1.05rem;
   border: 1px solid var(--accent-border);
   border-radius: 12px;
@@ -53,16 +53,80 @@
   color: var(--text);
 }
 
+.nepv-analogy-text + .nepv-analogy-text {
+  margin-top: 0.35rem;
+}
+
+.nepv-card--howread {
+  margin-bottom: 1.25rem;
+  padding: 0.85rem 1rem;
+}
+
+.nepv-card--howread .nepv-card-title {
+  margin-bottom: 0.65rem;
+}
+
+.nepv-howread-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: howread;
+}
+
+.nepv-howread-list li {
+  position: relative;
+  min-width: 0;
+  padding: 0.55rem 0.6rem 0.55rem 2.15rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--code-bg);
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: var(--text);
+  counter-increment: howread;
+}
+
+.nepv-howread-list li::before {
+  position: absolute;
+  left: 0.6rem;
+  top: 0.55rem;
+  display: grid;
+  place-items: center;
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--bg);
+  content: counter(howread);
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+@media (max-width: 920px) {
+  .nepv-howread-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .nepv-howread-list {
+    grid-template-columns: 1fr;
+  }
+}
+
 .nepv-workbench {
   display: grid;
-  gap: 1.1rem;
-  align-items: start;
-  margin-bottom: 1.15rem;
+  gap: 1.2rem;
+  align-items: stretch;
+  margin-bottom: 1.35rem;
 }
 
 @media (min-width: 960px) {
   .nepv-workbench {
-    grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.95fr);
+    grid-template-columns: minmax(0, 1fr) minmax(340px, 1fr);
     gap: 1.25rem;
   }
 }
@@ -71,7 +135,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.85rem;
+  gap: 0.95rem;
 }
 
 .nepv-circle-panel {
@@ -85,13 +149,12 @@
   padding: 0;
   border: none;
   width: 100%;
-  max-width: 480px;
+  max-width: 500px;
 }
 
 .nepv-card--movement {
   width: 100%;
-  max-width: 480px;
-  padding: 0.75rem 0.9rem 0.85rem;
+  padding: 0.8rem 0.95rem 0.9rem;
   border: 1px solid var(--border);
   border-radius: 12px;
   background: var(--bg);
@@ -101,6 +164,111 @@
 .nepv-card--movement .nepv-card-title {
   margin: 0 0 0.35rem;
   font-size: 0.92rem;
+}
+
+.nepv-card--movement .movement-graph {
+  max-width: none;
+}
+
+@media (min-width: 720px) {
+  .nepv-card--movement .movement-graph {
+    display: grid;
+    grid-template-columns: minmax(0, 0.75fr) minmax(290px, 1fr);
+    gap: 0.95rem;
+    align-items: center;
+  }
+
+  .nepv-card--movement .movement-graph-caption {
+    margin: 0;
+  }
+}
+
+.nepv-card--landscape {
+  width: 100%;
+}
+
+.nepv-card--target {
+  width: 100%;
+}
+
+.nepv-target-equation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--accent-border);
+  border-radius: 8px;
+  background: var(--accent-bg);
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: clamp(0.95rem, 1.2vw, 1.08rem);
+  font-weight: 600;
+  color: var(--text-h);
+  text-align: center;
+}
+
+.nepv-target-symbol {
+  color: var(--accent);
+}
+
+.nepv-target-text {
+  margin-top: 0.65rem;
+  font-size: 0.84rem;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+.nepv-tip-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.95rem;
+  width: 100%;
+  align-items: stretch;
+}
+
+.nepv-card--tip {
+  display: flex;
+  min-height: 100%;
+  flex-direction: column;
+}
+
+.nepv-card--tip .nepv-card-body {
+  display: flex;
+  flex: 1;
+}
+
+.nepv-tip-list {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding-left: 1.05rem;
+  font-size: 0.74rem;
+  line-height: 1.32;
+  color: var(--text);
+}
+
+.nepv-tip-list li::marker {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.nepv-tip-list strong {
+  display: block;
+  color: var(--text-h);
+  font-size: 0.78rem;
+  line-height: 1.25;
+}
+
+.nepv-tip-list span {
+  display: block;
+  margin-top: 0.12rem;
+}
+
+@media (max-width: 620px) {
+  .nepv-tip-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .nepv-field-block {
@@ -187,7 +355,20 @@
 .nepv-workbench-side {
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
+  gap: 0.95rem;
+  height: 100%;
+}
+
+.nepv-card--report {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.nepv-card--report .nepv-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
 }
 
 .nepv-card {
@@ -309,40 +490,124 @@
   font-weight: 600;
 }
 
+.nepv-card--matrix {
+  border-color: var(--accent-border);
+}
+
+.nepv-card--matrix .nepv-card-header {
+  padding-block: 0.95rem 0.75rem;
+}
+
+.nepv-card--matrix .nepv-card-title {
+  font-size: clamp(1.18rem, 1.7vw, 1.45rem);
+}
+
 .nepv-matrix {
   display: grid;
-  gap: 0.4rem;
+  gap: 0.45rem;
   font-family: var(--mono, ui-monospace, monospace);
-  font-size: clamp(0.95rem, 1.1vw, 1.08rem);
+  font-size: clamp(1.2rem, 1.7vw, 1.55rem);
+  font-weight: 600;
 }
 
 .nepv-matrix-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 0.4rem;
+  gap: 0.45rem;
 }
 
 .nepv-matrix-cell {
   text-align: center;
-  padding: 0.5rem 0.35rem;
+  padding: 0.72rem 0.45rem;
   border-radius: 10px;
   border: 1px solid var(--border);
   background: var(--code-bg);
   color: var(--text-h);
 }
 
-.nepv-matrix-formula {
-  margin: 0.65rem 0 0;
-  font-size: 0.8rem;
+.nepv-formula-panel {
+  display: grid;
+  gap: 0.7rem;
+  margin-top: 0.95rem;
+  padding: 0.9rem 0.95rem 1rem;
+  border: 1px solid var(--accent-border);
+  border-radius: 8px;
+  background: var(--accent-bg);
+}
+
+.nepv-formula-note {
+  margin: 0;
+  font-size: 0.86rem;
   line-height: 1.35;
   color: var(--text);
 }
 
-.nepv-matrix-formula code {
-  font-size: 0.82em;
-  padding: 0.08rem 0.28rem;
-  border-radius: 4px;
-  background: var(--code-bg);
+.nepv-formula-title {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.nepv-equation-block {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 0.35rem 0;
+  font-family: var(--mono, ui-monospace, monospace);
+  color: var(--text-h);
+}
+
+.nepv-equation-name {
+  flex: 0 0 auto;
+  font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+  font-weight: 600;
+}
+
+.nepv-equation-matrix {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(5.2rem, 1fr) minmax(4.2rem, 1fr);
+  gap: 0.65rem 1.05rem;
+  padding: 0.55rem 0.9rem;
+  font-size: clamp(1rem, 1.3vw, 1.18rem);
+  line-height: 1.2;
+  text-align: center;
+}
+
+.nepv-equation-matrix::before,
+.nepv-equation-matrix::after {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 0.38rem;
+  border-block: 2px solid var(--text-h);
+  content: '';
+}
+
+.nepv-equation-matrix::before {
+  left: 0;
+  border-left: 2px solid var(--text-h);
+}
+
+.nepv-equation-matrix::after {
+  right: 0;
+  border-right: 2px solid var(--text-h);
+}
+
+.nepv-equation-line {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: 0.25rem 0.35rem;
+  overflow-x: auto;
+  background: transparent;
+  font-size: clamp(0.98rem, 1.25vw, 1.12rem);
   color: var(--text-h);
 }
 
@@ -362,7 +627,192 @@
 }
 
 .nepv-card--diagnostics {
+  opacity: 0.94;
+  box-shadow: none;
   margin-bottom: 1.1rem;
+}
+
+.nepv-analysis-grid {
+  display: grid;
+  gap: 1.1rem;
+  margin-bottom: 1.1rem;
+}
+
+@media (min-width: 860px) {
+  .nepv-analysis-grid {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  }
+}
+
+.nepv-landscape-strip {
+  display: grid;
+  grid-template-columns: repeat(72, minmax(2px, 1fr));
+  height: 1.55rem;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--code-bg);
+}
+
+.nepv-landscape-explain,
+.nepv-landscape-example,
+.nepv-landscape-basins {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+.nepv-landscape-example {
+  margin-top: 0.45rem;
+}
+
+.nepv-landscape-strip {
+  margin-top: 0.7rem;
+}
+
+.nepv-landscape-cell {
+  min-width: 0;
+  border-right: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+.nepv-landscape-cell:last-child {
+  border-right: 0;
+}
+
+.nepv-landscape-cell--posx {
+  background: #5fb0ff;
+}
+
+.nepv-landscape-cell--negx {
+  background: #2f6fbd;
+}
+
+.nepv-landscape-cell--posy {
+  background: #4fd17a;
+}
+
+.nepv-landscape-cell--negy {
+  background: #d3a13f;
+}
+
+.nepv-landscape-cell--other {
+  background: #b66cff;
+}
+
+.nepv-landscape-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.75rem;
+  margin-top: 0.55rem;
+  font-size: 0.78rem;
+  color: var(--text);
+}
+
+.nepv-landscape-axis {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.25rem;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 0.68rem;
+  color: var(--text);
+}
+
+.nepv-landscape-key-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.nepv-landscape-swatch {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 3px;
+  border: 1px solid var(--border);
+}
+
+.nepv-landscape-basins {
+  margin-top: 0.65rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--border);
+}
+
+.nepv-report-list {
+  display: grid;
+  gap: 0.28rem;
+  margin: 0.55rem 0 0;
+}
+
+.nepv-report-verdict {
+  padding: 0.62rem 0.7rem;
+  border: 1px solid var(--accent-border);
+  border-radius: 8px;
+  background: var(--accent-bg);
+}
+
+.nepv-report-verdict-label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.nepv-report-verdict strong {
+  display: block;
+  color: var(--text-h);
+  font-size: 0.98rem;
+  line-height: 1.25;
+}
+
+.nepv-report-verdict p {
+  margin-top: 0.32rem;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: var(--text);
+}
+
+.nepv-report-list div {
+  display: grid;
+  grid-template-columns: minmax(7.5rem, 0.65fr) minmax(0, 1fr);
+  gap: 0.6rem;
+  align-items: baseline;
+  padding-bottom: 0.24rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.nepv-report-list dt {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.nepv-report-list dd {
+  margin: 0;
+  min-width: 0;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 0.78rem;
+  color: var(--text-h);
+}
+
+.nepv-report-interpretation {
+  margin-top: auto;
+  padding: 0.52rem 0.62rem;
+  border: 1px solid var(--accent-border);
+  border-radius: 8px;
+  background: var(--accent-bg);
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: var(--text);
+}
+
+@media (max-width: 560px) {
+  .nepv-report-list div {
+    grid-template-columns: 1fr;
+    gap: 0.12rem;
+  }
 }
 
 .nepv-metrics-legend {

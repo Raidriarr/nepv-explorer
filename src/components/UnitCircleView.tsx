@@ -119,6 +119,8 @@ export function UnitCircleView({
       <figcaption className="unit-circle-caption">
         Drag the <strong>start</strong> point (or click anywhere on the circle) to
         set your first guess. Other dots show later SCF steps (x right, y up).
+        Each jump means: build a new H(v), then take its preferred eigenvector as
+        the next guess.
       </figcaption>
       <svg
         ref={svgRef}
