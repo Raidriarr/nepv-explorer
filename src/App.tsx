@@ -1,5 +1,10 @@
 import { useState } from 'react'
-import { formatVec2, runNepvIterations } from './lib/nepv'
+import {
+  formatScalar,
+  formatVec2,
+  runNepvIterations,
+  stepMetricsForHistory,
+} from './lib/nepv'
 import './App.css'
 
 /** Matches the earlier default [0.6, 0.8] (already unit). */
@@ -33,6 +38,7 @@ export default function App() {
     v0,
     iterations: iterationsInt,
   })
+  const stepMetrics = stepMetricsForHistory(alpha, beta, history)
 
   return (
     <main className="nepv-app">
@@ -151,13 +157,40 @@ export default function App() {
         {iterationsInt === 1 ? '' : 's'} ({history.length} vectors including
         initial).
       </p>
+      <p className="nepv-metrics-legend">
+        Columns: ‖v‖; λ = vᵀHv with H = H(v_prev) (for step 0, v_prev = v₀);
+        residual ‖Hv − λv‖; change ‖v − v_prev‖ (0 at step 0).
+      </p>
+      <div className="nepv-steps-head" aria-hidden="true">
+        <span className="nepv-col-step">step</span>
+        <span className="nepv-col-vec">v</span>
+        <span className="nepv-col-num">‖v‖</span>
+        <span className="nepv-col-num">λ</span>
+        <span className="nepv-col-num">residual</span>
+        <span className="nepv-col-num">change</span>
+      </div>
       <ol className="nepv-steps">
-        {history.map((v, i) => (
-          <li key={i}>
-            <span className="nepv-step-label">step {i}</span>
-            <code className="nepv-vec">{formatVec2(v)}</code>
-          </li>
-        ))}
+        {history.map((v, i) => {
+          const m = stepMetrics[i]
+          return (
+            <li key={i}>
+              <span className="nepv-step-label">step {i}</span>
+              <code className="nepv-vec">{formatVec2(v)}</code>
+              <span className="nepv-metric" title="‖v‖">
+                {formatScalar(m.norm)}
+              </span>
+              <span className="nepv-metric" title="Rayleigh / eigenvalue">
+                {formatScalar(m.eigenvalue)}
+              </span>
+              <span className="nepv-metric" title="‖Hv − λv‖">
+                {formatScalar(m.residual)}
+              </span>
+              <span className="nepv-metric" title="‖v − v_prev‖">
+                {formatScalar(m.change)}
+              </span>
+            </li>
+          )
+        })}
       </ol>
     </main>
   )
