@@ -11,6 +11,63 @@
   margin: 0 0 1rem;
 }
 
+.nepv-explain {
+  margin: 0 0 1.25rem;
+  padding: 0 0 0.25rem;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+.nepv-explain h2 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 0 0 0.65rem;
+  color: var(--text-h);
+}
+
+.nepv-explain h3 {
+  font-size: 0.88rem;
+  font-weight: 600;
+  margin: 0.85rem 0 0.35rem;
+  color: var(--text-h);
+}
+
+.nepv-explain h3:first-of-type {
+  margin-top: 0.35rem;
+}
+
+.nepv-explain p {
+  margin: 0 0 0.45rem;
+}
+
+.nepv-explain code {
+  font-size: 0.88em;
+  padding: 0.05rem 0.25rem;
+  border-radius: 3px;
+  background: var(--code-bg);
+  color: var(--text-h);
+}
+
+.nepv-explain-list {
+  margin: 0.25rem 0 0.5rem;
+  padding-left: 1.2rem;
+}
+
+.nepv-explain-list li {
+  margin: 0.35rem 0;
+}
+
+.nepv-explain-limit {
+  margin: 0.85rem 0 0;
+  padding: 0.55rem 0.65rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--code-bg);
+  font-size: 0.86rem;
+  color: var(--text);
+}
+
 .nepv-controls {
   display: flex;
   flex-direction: column;

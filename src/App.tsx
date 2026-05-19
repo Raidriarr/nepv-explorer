@@ -45,6 +45,61 @@ export default function App() {
     <main className="nepv-app">
       <h1>NEPv toy iteration (2D)</h1>
 
+      <section className="nepv-explain" aria-labelledby="nepv-explain-heading">
+        <h2 id="nepv-explain-heading">What you are looking at</h2>
+
+        <h3>1. Ordinary eigenvalue problem</h3>
+        <p>
+          In the usual linear problem, you pick a fixed matrix <code>A</code> and
+          ask for a number <code>λ</code> and a nonzero direction <code>v</code>{' '}
+          that satisfy <code>Av = λv</code>. The matrix never moves: only{' '}
+          <code>v</code> and <code>λ</code> are unknown.
+        </p>
+
+        <h3>2. Nonlinear eigenvector (NEPv) idea</h3>
+        <p>
+          Here the matrix itself depends on the candidate vector. Write it as{' '}
+          <code>H(v)</code>. The relation is still “matrix times vector equals scalar
+          times vector,” but now it reads <code>H(v)v = λv</code>. Because{' '}
+          <code>H</code> changes when <code>v</code> changes, this is not a single
+          standard eigenproblem; the unknown <code>v</code> appears both inside and
+          outside <code>H</code>.
+        </p>
+
+        <h3>3. Self-consistent field (SCF) iteration</h3>
+        <p>
+          A simple fixed-point idea is: start with a guess for <code>v</code>, build{' '}
+          <code>H(v)</code> from that guess, solve the dominant eigenpair of that
+          matrix (largest <code>λ</code> and a matching <code>v</code>), then treat
+          the new <code>v</code> as the next guess and repeat. Each pass replaces the
+          vector with the leading eigenvector of the matrix built from the previous
+          vector. That is the loop shown in the table and on the circle.
+        </p>
+
+        <h3>4. Parameters α and β</h3>
+        <p>
+          In this toy model, <code>H(v)</code> uses your unit vector{' '}
+          <code>v = [x, y]</code> in a very small pattern with two knobs:
+        </p>
+        <ul className="nepv-explain-list">
+          <li>
+            <code>α</code> scales how strongly the <code>x</code> and <code>y</code>{' '}
+            components feed back into their own diagonal entries (a “self” effect
+            along each axis).
+          </li>
+          <li>
+            <code>β</code> scales the off-diagonal terms that mix <code>x</code> and{' '}
+            <code>y</code> (coupling between the two directions).
+          </li>
+        </ul>
+
+        <p className="nepv-explain-limit" role="note">
+          Limitation: this page is a 2D educational sketch with a hand-built{' '}
+          <code>H(v)</code>. It is not a full nonlinear eigenvalue (NEPv) solver and
+          does not represent real physics or production algorithms.
+        </p>
+      </section>
+
       <section className="nepv-controls" aria-label="Parameters">
         <div className="nepv-field">
           <label htmlFor="alpha-range">α</label>
