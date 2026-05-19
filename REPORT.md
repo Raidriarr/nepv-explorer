@@ -99,9 +99,6 @@ npm run build
 
 References consulted / used for verification:
 
-- Yunfeng Cai, Lei-Hong Zhang, Zhaojun Bai, and Ren-Cang Li. "On an Eigenvector-Dependent Nonlinear Eigenvalue Problem." *SIAM Journal on Matrix Analysis and Applications*, 2018.  
-  Link: https://archive.ymsc.tsinghua.edu.cn/pacm_download/363/9262-ON_AN_EIGENVECTOR-DEPENDENT_NONLINEAR_EIGENVALUE_PROBLEM.pdf
-
 - Zhaojun Bai, Ren-Cang Li, and Ding Lu. "Sharp Estimation of Convergence Rate for Self-Consistent Field Iteration to Solve Eigenvector-Dependent Nonlinear Eigenvalue Problems." *SIAM Journal on Matrix Analysis and Applications*, 2022.  
   Link: https://arxiv.org/abs/2009.09022
 
