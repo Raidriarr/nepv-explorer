@@ -68,7 +68,7 @@ This model makes the vector-dependent matrix orientation easier to see.
 ## Clone
 
 ```bash
-git clone <your-public-github-repository-url>
+git clone https://github.com/Raidriarr/nepv-explorer.git
 cd nepv-explorer
 ```
 
